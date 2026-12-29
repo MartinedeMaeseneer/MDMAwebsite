@@ -1,0 +1,19 @@
+{
+  "name": "Gunnar J.Degerlid",
+  "role": "Architect",
+  "order": 30,
+  "photo": "",
+  "cv": [
+    {
+      "section": "Education",
+      "date": "1998",
+      "text": "Master in Architectural Design: University of California, Los Angeles, United States"
+    },
+    {
+      "section": "Education",
+      "date": "1997",
+      "text": "Diploma of Architect, with distinction: Wenk Sint-Lucas Ghent, Belgium"
+    }
+  ],
+  "legacy_id": 9
+}

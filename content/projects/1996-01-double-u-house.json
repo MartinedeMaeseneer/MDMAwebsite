@@ -1,0 +1,35 @@
+{
+  "title": "1996/01 Double U House",
+  "order": 550,
+  "category": "Houses and housing",
+  "realised": false,
+  "location": "Glabais, Belgium",
+  "year": "1996/01",
+  "type": "single family house",
+  "subtype": "project",
+  "description": "",
+  "photos": [
+    {
+      "image": "/media/photos/1996-01-double-u-house-01.jpg",
+      "caption": "",
+      "credit": ""
+    },
+    {
+      "image": "/media/photos/1996-01-double-u-house-02.jpg",
+      "caption": "",
+      "credit": ""
+    }
+  ],
+  "pdf": "",
+  "client": "",
+  "architectural_design": "",
+  "architect": "",
+  "project_architect": "",
+  "design_team": "",
+  "other_collaborators": "",
+  "engineers_specialists": "",
+  "realisation": "",
+  "building_costs": "",
+  "surface_area": "",
+  "legacy_id": 36
+}

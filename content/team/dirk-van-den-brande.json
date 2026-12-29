@@ -1,0 +1,24 @@
+{
+  "name": "Dirk Van den Brande",
+  "role": "Principal",
+  "order": 20,
+  "photo": "/media/photos/team-dirk-van-den-brande.jpg",
+  "cv": [
+    {
+      "section": "Education",
+      "date": "",
+      "text": "Designer, Autodidact"
+    },
+    {
+      "section": "Education",
+      "date": "1972-79",
+      "text": "Secondary school, Economics : Kapelle o/d Bos, Belgium"
+    },
+    {
+      "section": "Other",
+      "date": "since 1988",
+      "text": "Principal MDMA"
+    }
+  ],
+  "legacy_id": 2
+}

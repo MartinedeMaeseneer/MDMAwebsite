@@ -1,0 +1,35 @@
+{
+  "title": "2001/12 Museum Sint Niklaas",
+  "order": 360,
+  "category": "Public buildings",
+  "realised": false,
+  "location": "Sint Niklaas, Belgium",
+  "year": "2001/12",
+  "type": "competition",
+  "subtype": "",
+  "description": "",
+  "photos": [
+    {
+      "image": "/media/photos/2001-12-museum-sint-niklaas-01.jpg",
+      "caption": "",
+      "credit": ""
+    },
+    {
+      "image": "/media/photos/2001-12-museum-sint-niklaas-02.jpg",
+      "caption": "",
+      "credit": ""
+    }
+  ],
+  "pdf": "",
+  "client": "",
+  "architectural_design": "",
+  "architect": "",
+  "project_architect": "",
+  "design_team": "",
+  "other_collaborators": "",
+  "engineers_specialists": "",
+  "realisation": "",
+  "building_costs": "",
+  "surface_area": "",
+  "legacy_id": 12
+}

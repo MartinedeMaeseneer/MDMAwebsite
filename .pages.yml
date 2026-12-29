@@ -1,0 +1,580 @@
+# Pages CMS configuration: defines the forms used to edit the website.
+# Docs: https://pagescms.org/docs/configuration/
+# Every save becomes a commit; .github/workflows/publish.yml then rebuilds and publishes the site.
+
+media:
+- name: photos
+  label: Photos
+  input: media/photos
+  output: /media/photos
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+- name: documents
+  label: PDF documents
+  input: media/documents
+  output: /media/documents
+  extensions:
+  - pdf
+content:
+- name: projects
+  label: Projects
+  type: collection
+  path: content/projects
+  format: json
+  filename: '{primary}.json'
+  operations:
+    delete: false
+  view:
+    fields:
+    - title
+    - year
+    - realised
+    - draft
+    primary: title
+    sort:
+    - order
+    - title
+    - year
+    default:
+      sort: order
+      order: asc
+    search:
+    - title
+    - location
+    - type
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+    description: As it appears on the site, with the year in front, e.g. 2002 Canopy House.
+  - name: order
+    label: Position in the project strip
+    type: number
+    description: Lower numbers come first. The numbers go up in steps of 10, so a new project can slot in between
+      (e.g. 25 between 20 and 30).
+  - name: category
+    label: Category
+    type: select
+    options:
+      values:
+      - Houses and housing
+      - Offices and commercial
+      - Public buildings
+  - name: realised
+    label: Built (shown under 'Realisations')
+    type: boolean
+  - name: draft
+    label: Draft (hidden from the website)
+    type: boolean
+    description: Switch on while you are still working on a project; switch off to publish it.
+  - name: location
+    label: Location
+    type: string
+  - name: year
+    label: Year(s)
+    type: string
+    description: Free text, e.g. 2002-2009 or 1993/02-1995.
+  - name: type
+    label: Type
+    type: string
+    description: e.g. single family house, competition, interior design.
+  - name: subtype
+    label: Extra line
+    type: string
+    description: Optional, e.g. 'Open Call 2003' or 'building permit'.
+  - name: description
+    label: Project description
+    type: rich-text
+    options:
+      format: html
+    description: The first part shows on the project page; the rest opens with READ MORE.
+  - name: photos
+    label: Photos
+    type: object
+    list: true
+    description: The first photo is used on the project list. Drag to reorder.
+    fields:
+    - name: image
+      label: Photo
+      type: image
+      options:
+        media: photos
+    - name: caption
+      label: Caption
+      type: string
+      description: Optional, shown under the large photo.
+    - name: credit
+      label: Photo credit
+      type: string
+      description: Optional, e.g. the photographer's name.
+  - name: pdf
+    label: PDF to download
+    type: file
+    options:
+      media: documents
+  - name: client
+    label: Client
+    type: text
+  - name: architectural_design
+    label: Architectural design
+    type: text
+  - name: architect
+    label: Architect
+    type: text
+  - name: project_architect
+    label: Project architect
+    type: text
+  - name: design_team
+    label: Design team
+    type: text
+  - name: other_collaborators
+    label: Other collaborators
+    type: text
+  - name: engineers_specialists
+    label: Engineers and specialists
+    type: text
+    description: One per line.
+  - name: realisation
+    label: Realisation (date)
+    type: string
+  - name: building_costs
+    label: Building costs
+    type: string
+  - name: surface_area
+    label: Surface area
+    type: string
+  - name: legacy_id
+    type: number
+    hidden: true
+- name: news
+  label: News
+  type: collection
+  path: content/news
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - label
+    - order
+    primary: label
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+    search:
+    - label
+    - text
+  fields:
+  - name: label
+    label: Short name
+    type: string
+    required: true
+    description: Only used in this list, not on the site, e.g. 'Venice 2014'.
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first. To put a new item at the front, use 5 (or 0, -10…).
+  - name: text
+    label: Text
+    type: rich-text
+    options:
+      format: html
+    description: Start with the date in bold, e.g. 14/06/06.
+  - name: image
+    label: Photo
+    type: image
+    options:
+      media: photos
+- name: essays
+  label: Essays
+  type: collection
+  path: content/essays
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - title
+    - when
+    primary: title
+    sort:
+    - order
+    - title
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: when
+    label: Date and where it appeared
+    type: string
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first.
+  - name: image
+    label: Picture
+    type: image
+    options:
+      media: photos
+  - name: pdf
+    label: PDF of the essay
+    type: file
+    options:
+      media: documents
+- name: profile
+  label: Profile
+  type: file
+  path: content/pages/profile.json
+  format: json
+  fields:
+  - name: text
+    label: Profile text
+    type: rich-text
+    options:
+      format: html
+- name: team
+  label: Team
+  type: collection
+  path: content/team
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - name
+    - role
+    primary: name
+    sort:
+    - order
+    - name
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: role
+    label: Role
+    type: string
+  - name: order
+    label: Position
+    type: number
+  - name: photo
+    label: Portrait
+    type: image
+    options:
+      media: photos
+  - name: cv
+    label: CV
+    type: object
+    list: true
+    fields:
+    - name: section
+      label: Section
+      type: select
+      options:
+        values:
+        - Education
+        - Position/Functions
+        - Position/Posts Held
+        - Other
+    - name: date
+      label: Year(s)
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: legacy_id
+    type: number
+    hidden: true
+- name: awards
+  label: Awards & competitions
+  type: collection
+  path: content/awards
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - label
+    - order
+    primary: label
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+    search:
+    - label
+    - column1
+    - column2
+  fields:
+  - name: label
+    label: Short name
+    type: string
+    required: true
+    description: Only used in this list, not on the site.
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first.
+  - name: kind
+    label: List
+    type: select
+    options:
+      values:
+      - Awards/acknowledgements
+      - Competitions
+      - Open calls
+      - Selections
+  - name: column1
+    label: First column
+    type: rich-text
+    options:
+      format: html
+  - name: column2
+    label: Second column
+    type: rich-text
+    options:
+      format: html
+  - name: column3
+    label: Third column
+    type: rich-text
+    options:
+      format: html
+- name: lectures
+  label: Lectures & conferences
+  type: collection
+  path: content/lectures
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - label
+    - order
+    primary: label
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+    search:
+    - label
+    - column1
+    - column2
+  fields:
+  - name: label
+    label: Short name
+    type: string
+    required: true
+    description: Only used in this list, not on the site.
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first.
+  - name: region
+    label: List
+    type: select
+    options:
+      values:
+      - Abroad
+      - Belgium
+  - name: column1
+    label: First column
+    type: rich-text
+    options:
+      format: html
+  - name: column2
+    label: Second column
+    type: rich-text
+    options:
+      format: html
+  - name: column3
+    label: Third column
+    type: rich-text
+    options:
+      format: html
+- name: exhibitions
+  label: Exhibitions
+  type: collection
+  path: content/exhibitions
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - label
+    - order
+    primary: label
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+    search:
+    - label
+    - column1
+    - column2
+  fields:
+  - name: label
+    label: Short name
+    type: string
+    required: true
+    description: Only used in this list, not on the site.
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first.
+  - name: region
+    label: List
+    type: select
+    options:
+      values:
+      - Abroad
+      - Belgium
+  - name: column1
+    label: First column
+    type: rich-text
+    options:
+      format: html
+  - name: column2
+    label: Second column
+    type: rich-text
+    options:
+      format: html
+  - name: column3
+    label: Third column
+    type: rich-text
+    options:
+      format: html
+- name: publications
+  label: Publications
+  type: collection
+  path: content/publications
+  format: json
+  filename: '{primary}.json'
+  view:
+    fields:
+    - title
+    - region
+    primary: title
+    sort:
+    - order
+    - title
+    default:
+      sort: order
+      order: asc
+    search:
+    - title
+    - subtitle
+    - column1
+    - column2
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+    description: Shown on the project page, e.g. 2009/06-07 - MARK 20 (NL).
+  - name: subtitle
+    label: Subtitle
+    type: string
+    description: Shown on the project page under the title.
+  - name: order
+    label: Position
+    type: number
+    description: Lower numbers come first.
+  - name: region
+    label: List
+    type: select
+    options:
+      values:
+      - Abroad
+      - Belgium
+  - name: column1
+    label: First column
+    type: rich-text
+    options:
+      format: html
+  - name: column2
+    label: Second column
+    type: rich-text
+    options:
+      format: html
+  - name: column3
+    label: Third column
+    type: rich-text
+    options:
+      format: html
+  - name: project
+    label: Project it belongs to
+    type: reference
+    options:
+      collection: projects
+      value: '{basename}'
+      label: '{primary}'
+      search: title
+  - name: cover
+    label: Cover picture
+    type: image
+    options:
+      media: photos
+  - name: pdf
+    label: PDF to download
+    type: file
+    options:
+      media: documents
+- name: contact
+  label: Contact & homepage
+  type: file
+  path: content/pages/contact.json
+  format: json
+  fields:
+  - name: address
+    label: Address block
+    type: rich-text
+    options:
+      format: html
+  - name: highlight
+    label: Highlight (grey text under the address)
+    type: rich-text
+    options:
+      format: html
+  - name: homepage_photo
+    label: Homepage photo
+    type: image
+    options:
+      media: photos
+- name: banner
+  label: Scrolling banner
+  type: file
+  path: content/pages/banner.json
+  format: json
+  fields:
+  - name: items
+    label: Banner windows
+    type: object
+    list: true
+    description: Each window shows one text scrolling inside a coloured box.
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: width
+      label: Width in pixels
+      type: number
+    - name: text_colour
+      label: Text colour
+      type: string
+      description: 'A colour name (white, black, red) or a code like #5b5b5b.'
+    - name: background
+      label: Background colour
+      type: string
+      description: 'A colour name (white, black, red) or a code like #5b5b5b.'

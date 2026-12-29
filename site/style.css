@@ -1,0 +1,174 @@
+/* MDMA — rebuild of the original 2010 design. Measurements follow the original css2/*.php. */
+@font-face { font-family: "Solex"; src: url("f/SolexMed.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Solex"; src: url("f/SolexBol.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Solex"; src: url("f/SolexBolIta.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+
+:root { --blue: #66849E; --grey: #999; --dim: #7B7B7B; --rule: #333; --link-dim: #5F5F5F; --col: 948px; }
+
+html { background: #000; }
+body { margin: 0; background: #000; color: #fff; font: 12px/18px Arial, Helvetica, sans-serif; min-height: 100vh; }
+a { color: #fff; text-decoration: none; }
+a:hover { color: var(--blue); }
+img { border: 0; display: block; }
+.solex { font-family: "Solex", Arial, sans-serif; }
+
+/* ------------------------------------------------ fixed layer: black upper half, menu, banner */
+#mask { position: fixed; inset: 0 0 50vh 0; background: #000; z-index: 106; pointer-events: none; }
+#nav { position: fixed; top: calc(50vh - 76px); left: max(0px, calc(50% - var(--col) / 2)); width: var(--col);
+       z-index: 108; display: flex; align-items: flex-start; }
+#logo { margin-right: 6px; line-height: 0; }
+#menu { display: flex; align-items: flex-start; margin-top: 6px; position: relative; }
+.knop, .subknop { font-family: "Solex", Arial, sans-serif; font-weight: 700; font-style: italic; text-transform: uppercase;
+                  border: 1px solid #000; cursor: pointer; white-space: nowrap; user-select: none; }
+.knop { font-size: 16px; line-height: 15px; height: 15px; padding: 2px 5px 0 3px; color: #fff; }
+.knop:hover, .knop.actief, .subknop:hover, .subknop.actief { color: var(--blue); }
+.knop.actief { border-color: var(--rule); }
+.submenu { display: none; align-items: flex-start; margin-top: 2px; position: relative; }
+.submenu.open { display: flex; }
+.subknop { font-size: 13px; line-height: 12px; height: 11px; padding: 2px 4px 2px 2px; color: var(--grey); }
+.dropup { position: absolute; bottom: 26px; width: 240px; font-size: 11px; line-height: 22px; display: none; }
+.dropup.open { display: block; }
+.dropup a { display: block; color: var(--grey); white-space: nowrap; }
+.dropup a:hover { color: var(--blue); }
+.dropup a.gekozen { color: #fff; }
+
+#banner { position: fixed; left: 0; right: 0; top: calc(50vh - 35px); height: 76px; background: #000; overflow: hidden; z-index: 107; }
+#bannertrack { position: absolute; top: 0; left: 0; height: 60px; display: flex; will-change: transform; }
+.marquee { position: relative; flex: none; height: 60px; overflow: hidden; }
+.marquee .mq { position: absolute; top: 0; left: 0; display: flex; white-space: nowrap; will-change: transform;
+               font: italic 700 59px/60px "Solex", Arial, sans-serif; letter-spacing: -0.5px; }
+.marquee .mq span { padding-right: 0.25em; }
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(var(--shift)); } }
+
+/* ------------------------------------------------ content column (starts just below the banner) */
+#inhoud { position: relative; width: var(--col); margin: 0 auto; padding: calc(50vh + 46px) 0 30px; }
+.vullen { clear: both; }
+.tekstblok { width: 610px; }
+.tekstblok div, .tekstblok p { margin: 0 0 0 0; }
+.tekstblok p { margin-bottom: 18px; }
+
+/* home & contact */
+#startfoto { float: left; margin-left: clamp(-70px, calc(474px - 50vw), 0px); }
+#startfoto img { width: 710px; height: auto; }
+#adressen { float: left; margin-left: 20px; width: 288px; font-size: 11px; }
+#adres1, #adres2 { border-bottom: 1px solid var(--rule); margin-bottom: 10px; padding-bottom: 10px; }
+#adres2 { color: #808080; }
+#startlogo, #startlogo a { color: #666; }
+
+/* horizontal strips (projects, essays) */
+.strip { position: relative; display: flex; gap: 20px; width: max-content; }
+.card { width: 210px; flex: none; padding-bottom: 30px; cursor: pointer; }
+.card .foto { border-bottom: 1px solid var(--rule); margin-bottom: 14px; padding-bottom: 14px; height: 157px; }
+.card .foto img { width: 210px; height: 157px; object-fit: contain; object-position: left top; }
+.card .foto .leeg { width: 210px; height: 157px; background: #111; }
+.card .titel { font: 500 21px/16px "Solex", Arial, sans-serif; margin: 0 0 9px -1px; letter-spacing: -0.2px; }
+.card .locatie { font-size: 11px; margin-bottom: 4px; }
+.card .tekst { color: var(--dim); font-size: 11px; }
+.card:hover, .card:hover .tekst { color: var(--blue); }
+.essay { cursor: default; }
+.essay .titel { font-weight: 700; letter-spacing: 0.3px; }
+.essay:hover, .essay:hover .tekst { color: #fff; }
+
+.download { color: var(--link-dim); font-size: 11px; padding-left: 13px; background: url("a/download.gif") no-repeat 0 4px; }
+.download a, .download span { color: var(--link-dim); }
+.download a:hover { color: var(--blue); }
+.download span { cursor: help; }
+
+/* news: columns running sideways, photos float in the black upper half */
+.nieuws { display: flex; width: max-content; }
+.nieuwsitem { position: relative; width: 360px; padding-right: 40px; flex: none; }
+.nieuwsitem .foto { position: absolute; bottom: calc(100% + 154px); left: 0; z-index: 107; }
+.nieuwsitem .foto img { max-width: 360px; max-height: calc(50vh - 150px); width: auto; height: auto; }
+.nieuwsitem .tekst { padding-bottom: 30px; }
+.nieuwsitem .tekst a { color: var(--blue); }
+.nieuwsitem .tekst a:hover { color: #fff; }
+
+/* rows: publications (4 columns), awards / lectures / exhibitions (3 columns) */
+.rij { display: flex; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 11px; }
+.rij > div { flex: none; }
+.rij .k1 { width: 164px; margin-right: 30px; }
+.rij .k2 { width: 310px; margin-right: 30px; }
+.rij3 .k3 { width: 414px; margin-left: auto; }
+.rij4 .k3 { width: 294px; }
+.rij4 .k4 { width: 90px; margin-left: auto; }
+.rij a { color: #fff; }
+.rij a:hover { color: var(--blue); }
+
+/* team */
+.teamhoofd { font: 500 21px/22px "Solex", Arial, sans-serif; margin-bottom: 4px; }
+.teamrol { color: var(--dim); font-size: 11px; margin-bottom: 20px; }
+.kolommen1 { display: flex; gap: 30px; font-size: 11px; }
+.kolommen1 .kolom { width: 296px; }
+.kolommen1 .kolomhoofd { font-weight: bold; padding: 14px 0 20px 76px; }
+.kolommen1 .item { display: flex; border-bottom: 1px solid var(--rule); margin-bottom: 15px; padding-bottom: 15px; }
+.kolommen1 .marge { width: 76px; flex: none; color: #666; font-size: 10px; }
+.kolommen1 .tekst { width: 220px; }
+
+/* ------------------------------------------------ project overlay */
+#detail { display: none; position: relative; min-height: 100vh; background: #000; z-index: 113; }
+body.detail #detail { display: block; }
+body.detail #mask, body.detail #nav, body.detail #banner, body.detail #inhoud { display: none; }
+.project_inhoud { width: 908px; margin: 0 auto; padding-bottom: 60px; }
+.project_hoofd { height: 90px; border-bottom: 1px solid var(--rule); display: flex; align-items: flex-start; }
+.project_titel { font: 500 36px/36px "Solex", Arial, sans-serif; margin-top: 30px; letter-spacing: -0.3px; white-space: nowrap;
+                 max-width: 640px; overflow: hidden; text-overflow: ellipsis; }
+.project_toggle { display: flex; gap: 7px; margin: 40px 0 0 34px; }
+.project_toggle img, .project_close img { cursor: pointer; }
+.project_close { margin: 33px 0 0 auto; }
+#project_detail_inhoud { margin-top: 30px; }
+
+#grotefoto { display: flex; align-items: center; }
+#grotefoto .pijl { padding: 254px 23px 254px 0; cursor: pointer; }
+#grotefoto .pijl.r { padding: 254px 0 254px 24px; }
+#fotokader { width: 806px; height: 560px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+#fotokader img { max-width: 806px; max-height: 560px; }
+#onderschrift { margin: 6px 0 0 50px; font-size: 11px; line-height: 16px; color: var(--dim); min-height: 0; }
+#onderschrift:empty { display: none; }
+#thumbnail_balk { display: flex; align-items: center; margin-top: 16px; }
+#thumbnail_balk .pijl { padding: 25px 10px 25px 30px; cursor: pointer; visibility: hidden; }
+#thumbnail_balk .pijl.r { padding: 25px 30px 25px 10px; }
+#thumbnail_balk.vol .pijl { visibility: visible; }
+.thumbnails { width: 806px; height: 70px; overflow: hidden; position: relative; }
+.thumbnailschuiver { position: absolute; top: 0; left: 0; display: flex; gap: 15px; transition: transform .35s ease; }
+.thumbnail { position: relative; width: 102px; height: 70px; flex: none; cursor: pointer; }
+.thumbnail img { width: 102px; height: 70px; object-fit: cover; }
+.thumbnail::after { content: ""; position: absolute; inset: 0; }
+.thumbnail:hover::after { background: url("a/thumb_over.gif"); }
+.thumbnail.gekozen::after { background: url("a/thumb_gekozen.gif"); }
+.geenfotos { height: 560px; display: flex; align-items: center; justify-content: center; color: var(--dim); }
+
+.blok { position: relative; padding-bottom: 46px; }
+.blok::after { content: ""; display: block; clear: both; }
+.deel { background: url("a/streep.gif") no-repeat; height: 36px; padding-top: 14px;
+        font: italic 700 19px/24px "Solex", Arial, sans-serif; text-transform: uppercase; }
+.blok .tekst { float: left; width: 532px; }
+.blok .tekst b, .blok .tekst strong { font-weight: bold; }
+.omschrijving p, .tekstblok p, .nieuwsitem p, .rij p, #adressen p { margin: 0 0 18px; }
+.omschrijving h2, .omschrijving h3 { font-size: 12px; margin: 0 0 6px; }
+.blok .foto { float: right; }
+.blok .foto img { width: 336px; height: 230px; object-fit: cover; }
+.puntjes { color: var(--link-dim); }
+.meer, .minder { border-bottom: 1px solid var(--link-dim); color: var(--link-dim); font-size: 10px; margin-top: 28px;
+                 padding-bottom: 11px; width: 280px; cursor: pointer; background-repeat: no-repeat; }
+.meer { background-image: url("a/meer.gif"); background-position: 64px 7px; }
+.minder { background-image: url("a/minder.gif"); background-position: 0 7px; padding-left: 8px; width: 272px; }
+.blok .tekst .download { margin-top: 10px; }
+#publicatie_balk { position: relative; }
+#publicatie_balk .pijl { position: absolute; top: 0; padding: 82px 0; cursor: pointer; }
+#publicatie_balk .pijl.l { left: -20px; } #publicatie_balk .pijl.r { right: -20px; }
+.publicatie_fotos { width: 908px; overflow: hidden; }
+.publicatie_schuiver { display: flex; gap: 34px; transition: transform .35s ease; }
+.publicatie_thumbnail { width: 280px; flex: none; }
+.publicatie_thumbnail .cover { width: 280px; height: 186px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.publicatie_thumbnail .cover img { max-width: 280px; max-height: 186px; }
+.publicatie_thumbnail .cover.leeg { background: #111; }
+.publicatie_info { font-size: 11px; padding-top: 9px; }
+.technicaldetails { display: flex; font-size: 11px; padding-top: 28px; }
+.technicaldetails .kolom { width: 280px; margin-right: 34px; }
+.technicaldetails .kolom:last-child { margin: 0 0 0 auto; }
+.technicaldetails .item { border-bottom: 1px solid var(--rule); margin-bottom: 14px; padding-bottom: 14px; }
+.technicaldetails .item:last-child { border-bottom: 0; }
+
+/* prototype note */
+#proto { display: none; position: fixed; right: 14px; bottom: 10px; z-index: 1030; font-size: 10px; color: #555; }
+#proto a { color: #555; text-decoration: underline; }

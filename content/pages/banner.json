@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "text": "Make Architecture Sound",
+      "width": 400,
+      "text_colour": "white",
+      "background": "black"
+    },
+    {
+      "text": "Rumours/Mutations",
+      "width": 200,
+      "text_colour": "#555",
+      "background": "#ccc"
+    },
+    {
+      "text": "Back Home : a Personal Note",
+      "width": 300,
+      "text_colour": "#fff",
+      "background": "#5b5b5b"
+    },
+    {
+      "text": "MDMA",
+      "width": 100,
+      "text_colour": "white",
+      "background": "red"
+    },
+    {
+      "text": "Apéritif Time",
+      "width": 200,
+      "text_colour": "black",
+      "background": "white"
+    }
+  ]
+}

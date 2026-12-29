@@ -1,0 +1,54 @@
+{
+  "name": "Martine De Maeseneer",
+  "role": "Principal",
+  "order": 10,
+  "photo": "",
+  "cv": [
+    {
+      "section": "Education",
+      "date": "1986-87",
+      "text": "Master of Science in Architecture : Barlett School of Architecture and Planning, University College London, United Kingdom"
+    },
+    {
+      "section": "Education",
+      "date": "1980-85",
+      "text": "Diploma of Architect : Institute for Higher Education in Science and Art, Department of Architecture, St.Lucas, Ghent, Belgium"
+    },
+    {
+      "section": "Education",
+      "date": "1974-80",
+      "text": "Secondary school:Humaniora, Latin-Mathematics : Maria Boodschaplyceum, Brussels, Belgium"
+    },
+    {
+      "section": "Position/Functions",
+      "date": "since 1990",
+      "text": "Unit master design studio – 4th-5th year arch, Higher Institute for Science and Art, Department of Architecture St.Lucas, Ghent/Brussels, Belgium"
+    },
+    {
+      "section": "Position/Functions",
+      "date": "since 1988",
+      "text": "Principal MDMA"
+    },
+    {
+      "section": "Position/Posts Held",
+      "date": "2001-2003",
+      "text": "Unit master, diploma studio (4th-5th year arch) - unit 12, Architectural Association, London, United Kingdom"
+    },
+    {
+      "section": "Position/Posts Held",
+      "date": "1993-2001",
+      "text": "Unit master design studio & coordinator internationalisation, Fontys Hogescholen, Academie voor Architectuur en Stedebouw, Tilburg, the Netherlands"
+    },
+    {
+      "section": "Position/Posts Held",
+      "date": "1995-1997",
+      "text": "Studio assistant, architecture -Katholic University of Leuven, Departement of Architecture and Urban Planning, Belgium"
+    },
+    {
+      "section": "Other",
+      "date": "1990-94",
+      "text": "Editor for 'Forum International', Art & architectural magazine, Antwerp, Belgium"
+    }
+  ],
+  "legacy_id": 22
+}
